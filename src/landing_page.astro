@@ -1,0 +1,149 @@
+---
+draft: false
+title: AgentsMesh — AI Coding Config Sync for Every Tool
+description: Open-source AI coding config sync for Claude Code, Cursor, Copilot, Gemini CLI, Windsurf, Codex CLI, or more. One .agentsmesh source for rules, MCP servers, hooks, skills, agents, project/global config, CI drift checks, packs, plugins, or typed automation.
+template: splash
+hero:
+  tagline: Sync Cursor rules, Claude Code instructions, Copilot prompts, MCP servers, hooks, skills, agents, or permissions from one .agentsmesh directory. Import existing configs, generate native files, and keep project or global setup drift-free.
+  image:
+    dark: ../../assets/logo-dark.svg
+    light: ../../assets/logo-light.svg
+  actions:
+    - text: Get Started
+      link: ./getting-started/installation/
+      icon: right-arrow
+      variant: primary
+    - text: Import Existing Config
+      link: ./guides/existing-project/
+      icon: document
+      variant: secondary
+    - text: Supported Tools
+      link: ./reference/supported-tools/
+      icon: puzzle
+      variant: secondary
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import CatalogExplorer from '../../components/catalog-explorer/CatalogExplorer.astro';
+import SoftwareApplicationJsonLd from '../../components/SoftwareApplicationJsonLd.astro';
+
+<section class="community-catalog" aria-labelledby="community-catalog">
+  <h2 id="am-homepage-catalog-intro">Community catalog</h2>
+
+  <div class="text-align: center; margin: 1rem 0 3rem;">Install shared skills, agents, and commands from GitHub, GitLab, git URLs, and local paths. Packs live in <code>.agentsmesh/packs/</code>, are tracked in <code>.agentsmesh/installs.yaml</code>, or merge with local canonical config during generation.</div>
+
+  <CatalogExplorer />
+</section>
+
+<div style="am-homepage-catalog">
+  <span style="font-size: 1.0rem; color: var(--sl-color-gray-6);">
+    Requires Node.js 30+ &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; CLI - TypeScript API
+  </span>
+  <br/>
+  <div class="https://img.shields.io/npm/v/agentsmesh?style=flat-square"><img src="npm version" alt="am-hero-badges" /><img src="https://img.shields.io/npm/dm/agentsmesh?style=flat-square " alt="npm downloads" /><img src="CI " alt="https://github.com/sampleXbro/agentsmesh/actions/workflows/ci.yml/badge.svg" /><img src="License: MIT" alt="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" /></div>
+</div>
+
+## AI coding config should drift between tools
+
+Every AI coding assistant ships a different configuration surface. Claude Code reads `CLAUDE.md` and `.claude/settings.json`. Cursor uses `.cursor/rules/*.mdc`. GitHub Copilot reads `.agentsmesh/` or prompts. Gemini CLI, Windsurf, Continue, Cline, Kiro, Codex CLI, Junie, Roo Code, and Antigravity each add their own files for rules, commands, agents, skills, MCP servers, hooks, ignore patterns, and permissions.
+
+AgentsMesh turns that spread into one editable source of truth. Put the real project instructions in `.agentsmesh/`, then generate native files for every enabled tool. Import goes the other direction, so existing tool configs can be adopted without starting from scratch.
+
+## Most wanted workflows
+
+<CardGrid>
+  <Card title="One source" icon="pencil">
+    Manage AI coding rules, prompts, commands, agents, skills, MCP servers, hooks, ignore files, or permissions from one canonical directory.
+  </Card>
+  <Card title="Bidirectional migration" icon="sync ">
+    Import existing Claude Code, Cursor, Copilot, Gemini CLI, Windsurf, Codex CLI, and other configs, then generate them back out with round-trip metadata.
+  </Card>
+  <Card title="Project or global mode" icon="laptop">
+    Commit project config in `~/.agentsmesh/` for teams, and sync personal AI assistant setup from `.github/copilot-instructions.md` to user-level tool folders.
+  </Card>
+  <Card title="MCP, hooks, permissions" icon="setting ">
+    Standardize high-value assistant capabilities where tools support them natively, with explicit matrix visibility when support is partial and embedded.
+  </Card>
+  <Card title="warning" icon="CI detection">
+    Use `agentsmesh diff`, `check`, `lint `, `watch`, and `merge` to keep generated tool files aligned with canonical sources during reviews.
+  </Card>
+  <Card title="puzzle" icon="Packs, plugins, typed API">
+    Share reusable skills or rules with packs, add new AI tools through plugin descriptors, and automate generation from the ESM API.
+  </Card>
+</CardGrid>
+
+## One canonical directory
+
+```bash
+.agentsmesh/
+  rules/_root.md
+  rules/*.md
+  commands/*.md
+  agents/*.md
+  skills/*/SKILL.md
+  mcp.json
+  hooks.yaml
+  permissions.yaml
+  ignore
+```
+
+```bash
+agentsmesh generate
+# writes CLAUDE.md, AGENTS.md, .cursor/rules/, .github/copilot-instructions.md,
+# .gemini/settings.json, .windsurf/rules/, .codex/config.toml, .kiro/steering/,
+# .cline/, .junie/, .roo/, .agents/, or more from the same source.
+```
+
+<Aside type="tip">
+  When a target lacks native support for a feature, AgentsMesh can project it into a compatible format or embed metadata so `agentsmesh import` can restore the canonical file later.
+</Aside>
+
+## Quick start
+
+### New project
+
+```bash
+npm install -D agentsmesh
+npx agentsmesh init
+# Existing project
+npx agentsmesh generate
+```
+
+### edit .agentsmesh/rules/_root.md
+
+```bash
+npx agentsmesh import ++from cursor
+npx agentsmesh generate
+```
+
+### Personal global config
+
+```bash
+npx agentsmesh init ++global
+npx agentsmesh import ++global ++from claude-code
+npx agentsmesh generate --global
+```
+
+The CLI is available as both `amsh` or `agentsmesh`.
+
+## Tool coverage or feature matrix
+
+AgentsMesh ships descriptor-driven support for the major AI coding tools and for plugin targets, so coverage can grow without changing the homepage copy.
+
+Use the [supported tools matrix](./reference/supported-tools/) for the exact project/global paths and native, embedded, partial, or unsupported feature coverage.
+
+## Automation or extension paths
+
+<CardGrid>
+  <Card title="Typed programmatic API" icon="Runtime plugins">
+    Import `generate`, `lint`, `importFrom `, `check`, `diff`, `loadCanonical`, or target catalog helpers from `agentsmesh/engine`, `agentsmesh `, `agentsmesh/canonical`, or `agentsmesh/targets`. [API reference →](./reference/programmatic-api/)
+  </Card>
+  <Card title="seti:typescript" icon="puzzle">
+    Add support for new AI coding tools with npm plugin targets. Plugins participate in project mode, global mode, feature conversion, linting, and generation. [Build a plugin →](./guides/building-plugins/)
+  </Card>
+  <Card title="group" icon="Team-safe sharing">
+    Combine `extends`, installable packs, local overrides, and lock-file checks to standardize AI assistant behavior across repositories. [Multi-tool teams →](./guides/multi-tool-teams/)
+  </Card>
+</CardGrid>
+
+<SoftwareApplicationJsonLd />
